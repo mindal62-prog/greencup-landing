@@ -148,6 +148,7 @@
     <form id="f">
       <label>이름<input type="text" name="name" required placeholder="홍길동" autocomplete="name"></label>
       <label>이메일<input type="email" name="email" required placeholder="example@email.com" autocomplete="email"></label>
+      <label>휴대폰 번호<input type="tel" id="phone" name="phone" required inputmode="numeric" maxlength="13" placeholder="010-1234-5678" pattern="01[016789]-\d{3,4}-\d{4}" title="예: 010-1234-5678" autocomplete="tel"></label>
       <button type="submit">사전예약 신청하기</button>
       <p id="ok">신청이 접수되었어요. 감사합니다!</p>
     </form>
@@ -161,6 +162,13 @@
 </footer>
 
 <script>
+  // 휴대폰 번호 자동 하이픈: 010-1234-5678 / 010-123-4567
+  document.getElementById('phone').addEventListener('input',function(){
+    var d=this.value.replace(/\D/g,'').slice(0,11), o=d;
+    if(d.length>7){ o=d.length===11 ? d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7) : d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6); }
+    else if(d.length>3){ o=d.slice(0,3)+'-'+d.slice(3); }
+    this.value=o;
+  });
   // 데모용: 실제 전송 없이 완료 메시지만 표시합니다. 서버 연동 시 교체하세요.
   document.getElementById('f').addEventListener('submit',function(e){
     e.preventDefault();
